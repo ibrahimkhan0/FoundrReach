@@ -1,4 +1,6 @@
 
+import Startups from "./pages/Startups";
+import Discover from "./pages/Discover";
 import {
   BrowserRouter,
   Routes,
@@ -17,15 +19,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route index element={<Dashboard />} />
 
-          <Route
-            path="discover"
-            element={
-              <PagePlaceholder
-                title="Discover Founders"
-                description="Find founders who align with your background and career interests."
-              />
-            }
-          />
+          <Route path="discover" element={<Discover />} />
 
           <Route
             path="discover/:id"
@@ -37,15 +31,7 @@ export default function App() {
             }
           />
 
-          <Route
-            path="startups"
-            element={
-              <PagePlaceholder
-                title="Startup Directory"
-                description="Explore promising Indian startups."
-              />
-            }
-          />
+          <Route path="startups" element={<Startups />} />
 
           <Route
             path="pipeline"
