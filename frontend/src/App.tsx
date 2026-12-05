@@ -1,63 +1,108 @@
 
-import { useEffect, useState } from 'react'
-import { Rocket, CheckCircle, Server } from 'lucide-react'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-function App() {
-  const [connected, setConnected] = useState(false)
+import AppLayout from "./components/layout/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import PagePlaceholder from "./components/ui/PagePlaceholder";
 
-  useEffect(() => {
-    fetch('http://localhost:8000/api/health')
-      .then((response) => {
-        if (!response.ok) throw new Error('API error')
-        return response.json()
-      })
-      .then((data) => {
-        setConnected(data.status === 'healthy')
-      })
-      .catch(() => setConnected(false))
-  }, [])
-
+export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
-      <div className="max-w-lg space-y-6 p-8 text-center">
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
 
-        <Rocket className="mx-auto h-14 w-14 text-indigo-400" />
+          <Route
+            path="discover"
+            element={
+              <PagePlaceholder
+                title="Discover Founders"
+                description="Find founders who align with your background and career interests."
+              />
+            }
+          />
 
-        <h1 className="text-4xl font-bold">
-          Founder Outreach
-        </h1>
+          <Route
+            path="discover/:id"
+            element={
+              <PagePlaceholder
+                title="Founder Profile"
+                description="Explore professional background and common interests."
+              />
+            }
+          />
 
-        <p className="text-slate-400">
-          Discover startups. Connect with founders.
-          Build your next opportunity.
-        </p>
+          <Route
+            path="startups"
+            element={
+              <PagePlaceholder
+                title="Startup Directory"
+                description="Explore promising Indian startups."
+              />
+            }
+          />
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
-          <div className="flex items-center justify-between">
-            <span>Frontend</span>
-            <CheckCircle className="text-green-400" />
-          </div>
+          <Route
+            path="pipeline"
+            element={
+              <PagePlaceholder
+                title="Outreach Pipeline"
+                description="Manage and track your outreach journey."
+              />
+            }
+          />
 
-          <div className="mt-4 flex items-center justify-between">
-            <span>Backend API</span>
+          <Route
+            path="messages"
+            element={
+              <PagePlaceholder
+                title="Messages"
+                description="Review drafts and manage email outreach."
+              />
+            }
+          />
 
-            {connected ? (
-              <CheckCircle className="text-green-400" />
-            ) : (
-              <Server className="text-red-400" />
-            )}
-          </div>
+          <Route
+            path="profile"
+            element={
+              <PagePlaceholder
+                title="My Profile"
+                description="Manage your background, skills and career preferences."
+              />
+            }
+          />
 
-          <p className="mt-4 text-sm text-slate-400">
-            {connected
-              ? 'All systems operational'
-              : 'Waiting for backend connection'}
-          </p>
-        </div>
+          <Route
+            path="onboarding"
+            element={
+              <PagePlaceholder
+                title="Build Your Profile"
+                description="Upload your resume and discover personalised matches."
+              />
+            }
+          />
 
-      </div>
-    </main>
-  )
+          <Route
+            path="settings"
+            element={
+              <PagePlaceholder
+                title="Settings"
+                description="Manage your account and outreach preferences."
+              />
+            }
+          />
+        </Route>
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App
