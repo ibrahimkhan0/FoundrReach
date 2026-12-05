@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import init_db, get_db
 
-from app.api import startups, founders
+from app.api import startups, founders, profile
 
 
 @asynccontextmanager
@@ -50,6 +50,11 @@ app.include_router(
 
 app.include_router(
     founders.router,
+    prefix="/api",
+)
+
+app.include_router(
+    profile.router,
     prefix="/api",
 )
 

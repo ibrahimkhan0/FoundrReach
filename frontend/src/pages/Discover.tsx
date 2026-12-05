@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-
+import { getProfile } from "../services/profileService";
 import {
   Search,
   Users,
@@ -23,6 +23,10 @@ import { getFounders } from "../services/founderService";
 
 
 export default function Discover() {
+const { data: profile } = useQuery({
+  queryKey: ["profile"],
+  queryFn: getProfile,
+});
   const [params, setParams] = useSearchParams();
 
   const query = params.get("q") || "";
@@ -72,20 +76,42 @@ export default function Discover() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
-        <p className="text-sm text-indigo-800">
-          Complete your profile to unlock personalised
-          founder recommendations.
-        </p>
+      
+{!profile?.onboarding_completed ? (
+  <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+    <p className="text-sm text-indigo-800">
+      Complete your profile to unlock personalised
+      founder recommendations.
+    </p>
 
-        <Link
-          to="/onboarding"
-          className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary"
-        >
-          Complete profile
-          <ArrowRight size={15} />
-        </Link>
-      </div>
+    <Link
+      to="/onboarding"
+      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+    >
+      Complete profile
+      <ArrowRight size={15} />
+    </Link>
+  </div>
+) : (
+  <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
+    <p className="text-sm font-medium text-emerald-800">
+      Your profile is complete.
+    </p>
+
+    <p className="mt-1 text-xs text-emerald-700">
+      Your background and career preferences are saved.
+    </p>
+
+    <Link
+      to="/profile"
+      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700"
+    >
+      Edit profile
+      <ArrowRight size={15} />
+    </Link>
+  </div>
+)}
+
 
       <form
         onSubmit={(event) => {

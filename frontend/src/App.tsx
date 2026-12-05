@@ -1,4 +1,6 @@
 
+import Onboarding from "./pages/Onboarding";
+import Profile from "./pages/Profile";
 import Startups from "./pages/Startups";
 import Discover from "./pages/Discover";
 import {
@@ -53,25 +55,9 @@ export default function App() {
             }
           />
 
-          <Route
-            path="profile"
-            element={
-              <PagePlaceholder
-                title="My Profile"
-                description="Manage your background, skills and career preferences."
-              />
-            }
-          />
+          <Route path="profile" element={<Profile />} />
 
-          <Route
-            path="onboarding"
-            element={
-              <PagePlaceholder
-                title="Build Your Profile"
-                description="Upload your resume and discover personalised matches."
-              />
-            }
-          />
+          <Route path="onboarding" element={<Onboarding />} />
 
           <Route
             path="settings"
