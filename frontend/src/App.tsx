@@ -9,7 +9,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
-
+import FounderDetails from "./pages/FounderDetails";
 import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import PagePlaceholder from "./components/ui/PagePlaceholder";
@@ -23,15 +23,7 @@ export default function App() {
 
           <Route path="discover" element={<Discover />} />
 
-          <Route
-            path="discover/:id"
-            element={
-              <PagePlaceholder
-                title="Founder Profile"
-                description="Explore professional background and common interests."
-              />
-            }
-          />
+          <Route path="discover/:id" element={<FounderDetails />} />
 
           <Route path="startups" element={<Startups />} />
 
