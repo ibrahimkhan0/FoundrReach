@@ -1,6 +1,11 @@
 
 import { useState } from "react";
 import { getProfile } from "../services/profileService";
+import { getMatches } from "../services/matchingService";
+import MatchScore from "../components/founders/MatchScore";
+
+import type { Founder } from "../types/founder";
+import type { FounderMatch } from "../types/matching";
 import {
   Search,
   Users,
@@ -10,6 +15,7 @@ import {
   ExternalLink,
   LoaderCircle,
   AlertCircle,
+  Sparkles,
 } from "lucide-react";
 
 import {
@@ -42,23 +48,47 @@ const { data: profile } = useQuery({
 
   const pageSize = 12;
 
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
-    queryKey: ["founders", query, startupId, page],
-    queryFn: () =>
-      getFounders({
-        q: query || undefined,
-        startup_id: Number.isInteger(startupId)
-          ? startupId
-          : undefined,
-        limit: pageSize,
-        skip: page * pageSize,
-      }),
-  });
+  
+const isPersonalised = Boolean(
+  profile?.onboarding_completed
+);
+
+const {
+  data,
+  isLoading,
+  isError,
+  refetch,
+} = useQuery<{
+  total: number;
+  items: (Founder | FounderMatch)[];
+}>({
+  queryKey: [
+    "founders",
+    query,
+    startupId,
+    page,
+    profile ?? null,
+  ],
+
+  queryFn: () => {
+
+    const filters = {
+      q: query || undefined,
+
+      startup_id: Number.isInteger(startupId)
+        ? startupId
+        : undefined,
+
+      limit: pageSize,
+      skip: page * pageSize,
+    };
+
+    return isPersonalised
+      ? getMatches(filters)
+      : getFounders(filters);
+  },
+});
+
 
   const founders = data?.items ?? [];
   const total = data?.total ?? 0;
@@ -99,7 +129,8 @@ const { data: profile } = useQuery({
     </p>
 
     <p className="mt-1 text-xs text-emerald-700">
-      Your background and career preferences are saved.
+      Founders are ranked based on your background,
+      skills and career preferences.
     </p>
 
     <Link
@@ -167,6 +198,7 @@ const { data: profile } = useQuery({
       {!isLoading && !isError && (
         <p className="text-sm text-muted">
           {total} founders found
+          {isPersonalised && " · Ranked by relevance"}
         </p>
       )}
 
@@ -234,6 +266,11 @@ const { data: profile } = useQuery({
                   {founder.role || "Founder"}
                 </p>
               </div>
+              {"match_score" in founder && (
+                <div className="ml-auto shrink-0">
+                  <MatchScore score={founder.match_score} />
+                </div>
+              )}
 
             </div>
 
@@ -247,6 +284,42 @@ const { data: profile } = useQuery({
                 founder.startup.description ||
                 "Professional background unavailable."}
             </p>
+
+{"match_score" in founder && (
+  <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+
+    <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700">
+      <Sparkles size={14} />
+      Why you match
+    </div>
+
+    {founder.match_reasons.length > 0 ? (
+
+      <ul className="mt-2 space-y-2">
+        {founder.match_reasons.map((reason) => (
+          <li
+            key={reason}
+            className="flex items-start gap-2 text-xs leading-relaxed text-indigo-800"
+          >
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+
+            {reason}
+          </li>
+        ))}
+      </ul>
+
+    ) : (
+
+      <p className="mt-2 text-xs text-gray-500">
+        Insufficient shared background found in
+        the available founder data.
+      </p>
+
+    )}
+
+  </div>
+)}
+
 
             <div className="mt-4">
               <span className="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-600">

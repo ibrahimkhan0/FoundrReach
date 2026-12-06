@@ -324,7 +324,15 @@ export default function ProfileEditor({
         saved
       );
 
-      navigate("/discover");
+      await queryClient.invalidateQueries({
+        queryKey: ["founders"],
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["matches"],
+      });
+
+navigate("/discover");
 
     } catch (error) {
       setError(
