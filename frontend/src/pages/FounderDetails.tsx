@@ -30,6 +30,7 @@ import { getFounderMatch } from "../services/matchingService";
 import { getProfile } from "../services/profileService";
 
 import MatchScore from "../components/founders/MatchScore";
+import ContactManager from "../components/founders/ContactManager";
 
 
 const SCORE_CRITERIA = [
@@ -228,43 +229,6 @@ function ExternalAnchor({
 }
 
 
-const EMAIL_STATUS: Record<
-  string,
-  { label: string; description: string }
-> = {
-  unknown: {
-    label: "Not discovered",
-    description:
-      "A professional email address has not been identified yet.",
-  },
-  unverified: {
-    label: "Unverified",
-    description:
-      "A possible address exists, but its deliverability has not been established.",
-  },
-  domain_valid: {
-    label: "Mail domain available",
-    description:
-      "The domain has mail infrastructure. This does not verify an individual mailbox.",
-  },
-  catch_all: {
-    label: "Catch-all domain",
-    description:
-      "The individual mailbox could not be reliably verified.",
-  },
-  verified: {
-    label: "Verified",
-    description:
-      "The address is marked verified in the available records.",
-  },
-  invalid: {
-    label: "Invalid",
-    description:
-      "The available record indicates that this address should not be used.",
-  },
-};
-
-
 export default function FounderDetails() {
 
   const { id } = useParams<{ id: string }>();
@@ -382,10 +346,6 @@ export default function FounderDetails() {
 
 
   const startup = founder.startup;
-
-  const emailStatus =
-    EMAIL_STATUS[founder.email_status ?? "unknown"] ??
-    EMAIL_STATUS.unknown;
 
 
   const sources = [
@@ -850,24 +810,15 @@ export default function FounderDetails() {
           </Section>
 
 
-          <Section
+        <Section
             title="Contact information"
             icon={<Mail size={20} />}
-          >
-
-            <p className="text-xs text-gray-400">
-              Professional email status
-            </p>
-
-            <span className="mt-2 inline-block rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700">
-              {emailStatus.label}
-            </span>
-
-            <p className="mt-3 text-sm leading-relaxed text-gray-500">
-              {emailStatus.description}
-            </p>
-
-          </Section>
+            >
+            <ContactManager
+            key={founder.id}
+            founderId={founder.id}
+            />
+        </Section>
 
         </div>
 

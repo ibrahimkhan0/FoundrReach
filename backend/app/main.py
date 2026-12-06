@@ -18,6 +18,7 @@ from app.api import (
     profile,
     matching,
     outreach,
+    contact,
 )
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -74,6 +75,10 @@ app.include_router(
     prefix="/api",
 )
 
+app.include_router(
+    contact.router,
+    prefix="/api",
+)
 
 @app.get("/")
 def root():
