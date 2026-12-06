@@ -11,6 +11,18 @@ class FounderMatchResponse(FounderResponse):
         le=100,
     )
 
+    alignment_score: int | None = Field(
+        default=None,
+        ge=0,
+        le=100,
+    )
+
+    data_coverage: int = Field(
+        default=0,
+        ge=0,
+        le=100,
+    )
+
     match_reasons: list[str] = Field(
         default_factory=list
     )
@@ -23,8 +35,16 @@ class FounderMatchResponse(FounderResponse):
         default_factory=list
     )
 
+    matched_professional_domains: list[str] = Field(
+        default_factory=list
+    )
+
     score_breakdown: dict[str, int] = Field(
         default_factory=dict
+    )
+
+    missing_criteria: list[str] = Field(
+        default_factory=list
     )
 
 

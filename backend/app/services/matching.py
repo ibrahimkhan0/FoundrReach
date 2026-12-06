@@ -19,6 +19,8 @@ INDUSTRY_ALIASES = {
         "fintech",
         "financial technology",
         "digital payments",
+        "economics of banking",
+        "wealth management",
     ],
     "edtech": [
         "edtech",
@@ -30,6 +32,7 @@ INDUSTRY_ALIASES = {
         "health technology",
         "healthcare technology",
         "digital health",
+        "telemedicine",
     ],
     "e-commerce": [
         "e-commerce",
@@ -57,6 +60,9 @@ INDUSTRY_ALIASES = {
     "software": [
         "software",
         "software industry",
+        "software development",
+        "information technology",
+        "software engineering",
     ],
     "logistics": [
         "logistics",
@@ -308,46 +314,131 @@ def has_relevant_founder_role(
     return technical_candidate and technical_founder
 
 
+PROFESSIONAL_DOMAINS = {
+    "Software Engineering": [
+        "software engineer",
+        "software developer",
+        "programmer",
+        "computer scientist",
+        "software development",
+        "software engineering",
+        "full stack",
+        "frontend",
+        "backend",
+        "web developer",
+    ],
+    "Artificial Intelligence": [
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "ai/ml",
+        "computer vision",
+        "data scientist",
+        "data science",
+    ],
+    "Data Analytics": [
+        "data analyst",
+        "data analytics",
+        "business intelligence",
+        "data engineering",
+    ],
+    "Cybersecurity": [
+        "cybersecurity",
+        "information security",
+        "cyber security",
+    ],
+    "Robotics": [
+        "robotics",
+        "robotic systems",
+        "automation engineering",
+    ],
+}
+
+
+def find_professional_matches(
+    profile: Profile,
+    founder: Founder,
+) -> list[str]:
+
+    candidate_text = " ".join([
+        normalize(profile.headline),
+        normalize(profile.degree),
+        flatten(profile.preferred_roles),
+        flatten(profile.skills),
+        flatten(profile.experience),
+    ])
+
+    founder_text = " ".join([
+        normalize(founder.bio),
+        normalize(founder.role),
+        flatten(founder.experience),
+    ])
+
+    matches = []
+
+    for domain, keywords in PROFESSIONAL_DOMAINS.items():
+
+        candidate_match = any(
+            contains_term(candidate_text, keyword)
+            for keyword in keywords
+        )
+
+        founder_match = any(
+            contains_term(founder_text, keyword)
+            for keyword in keywords
+        )
+
+        if candidate_match and founder_match:
+            matches.append(domain)
+
+    return matches
+
+
+
 def calculate_match(
     profile: Profile,
     founder: Founder,
 ) -> dict:
 
+    startup = founder.startup
+
+    weights = {
+        "industry": 25,
+        "skills": 20,
+        "education": 15,
+        "professional_background": 15,
+        "interests": 10,
+        "location": 10,
+        "founder_role": 5,
+    }
+
     breakdown = {
-        "industry": 0,
-        "skills": 0,
-        "education": 0,
-        "interests": 0,
-        "location": 0,
-        "founder_role": 0,
+        key: 0 for key in weights
     }
 
     reasons = []
 
-    # Industry: maximum 30 points
+    # Industry alignment
     industries = find_industry_matches(
-        profile,
-        founder,
+        profile, founder
     )
 
     if industries:
-        breakdown["industry"] = 30
+        breakdown["industry"] = 25
 
         reasons.append(
             "Company aligns with your preferred industries: "
             + ", ".join(industries)
         )
 
-    # Skills: maximum 25 points
+    # Technical skills
     skills = find_skill_matches(
-        profile,
-        founder,
+        profile, founder
     )
 
     if skills:
         breakdown["skills"] = min(
-            len(skills) * 5,
-            25,
+            len(skills) * 5, 20
         )
 
         reasons.append(
@@ -355,25 +446,40 @@ def calculate_match(
             + ", ".join(skills)
         )
 
-    # Education: maximum 20 points
+    # Shared education
     if find_education_match(profile, founder):
 
-        breakdown["education"] = 20
+        breakdown["education"] = 15
 
         reasons.append(
             f"Shared university: {profile.university}"
         )
 
-    # Interests: maximum 10 points
+    # Professional background
+    professional_matches = (
+        find_professional_matches(
+            profile, founder
+        )
+    )
+
+    if professional_matches:
+
+        breakdown["professional_background"] = 15
+
+        reasons.append(
+            "Relevant professional background: "
+            + ", ".join(professional_matches)
+        )
+
+    # Professional interests
     interests = find_interest_matches(
-        profile,
-        founder,
+        profile, founder
     )
 
     if interests:
+
         breakdown["interests"] = min(
-            len(interests) * 5,
-            10,
+            len(interests) * 5, 10
         )
 
         reasons.append(
@@ -381,21 +487,23 @@ def calculate_match(
             + ", ".join(interests)
         )
 
-    # Location: maximum 10 points
+    # Location
     location = find_location_match(
-        profile,
-        founder,
+        profile, founder
     )
 
     if location:
+
         breakdown["location"] = 10
 
         reasons.append(
             f"Matches your location preference: {location}"
         )
 
-    # Founder role: maximum 5 points
-    if has_relevant_founder_role(profile, founder):
+    # Founder role
+    if has_relevant_founder_role(
+        profile, founder
+    ):
 
         breakdown["founder_role"] = 5
 
@@ -403,12 +511,105 @@ def calculate_match(
             "Technical founder relevant to your career goals"
         )
 
+    # Determine which criteria can be evaluated
+    available = {
+        "industry": bool(
+            profile.preferred_industries
+            and (
+                startup.industry
+                or startup.description
+                or startup.tags
+            )
+        ),
+
+        "skills": bool(
+            profile.skills
+            and (
+                founder.skills
+                or startup.tech_stack
+            )
+        ),
+
+        "education": bool(
+            profile.university
+            and founder.education
+        ),
+
+        "professional_background": bool(
+            (
+                profile.headline
+                or profile.preferred_roles
+                or profile.degree
+                or profile.experience
+                or profile.skills
+            )
+            and (
+                founder.experience
+                or founder.bio
+            )
+        ),
+
+        "interests": bool(
+            profile.interests
+            and founder.interests
+        ),
+
+        "location": bool(
+            profile.preferred_locations
+            and (
+                startup.location
+                or location == "Anywhere in India"
+            )
+        ),
+
+        "founder_role": bool(
+            profile.preferred_roles
+            and normalize(founder.role)
+            not in [
+                "",
+                "founder",
+                "co-founder",
+                "cofounder",
+            ]
+        ),
+    }
+
+    # Any positively matched criterion has evidence.
+    for key, points in breakdown.items():
+        if points > 0:
+            available[key] = True
+
+    coverage = sum(
+        weights[key]
+        for key in weights
+        if available[key]
+    )
+
     score = sum(breakdown.values())
+
+    alignment_score = (
+        round(score / coverage * 100)
+        if coverage > 0
+        else None
+    )
+
+    missing_criteria = [
+        key
+        for key in weights
+        if not available[key]
+    ]
 
     return {
         "match_score": score,
+        "alignment_score": alignment_score,
+        "data_coverage": coverage,
         "match_reasons": reasons,
         "matched_skills": skills,
         "matched_industries": industries,
+        "matched_professional_domains": (
+            professional_matches
+        ),
         "score_breakdown": breakdown,
+        "missing_criteria": missing_criteria,
     }
+

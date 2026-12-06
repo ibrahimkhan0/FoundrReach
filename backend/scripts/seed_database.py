@@ -85,6 +85,10 @@ def seed_database():
                     ),
                     source_url=item["source_url"],
                     source_name=item.get("source_name"),
+                    logo_url=item.get("logo_url"),
+                    employee_range=item.get("employee_range"),
+                    funding_stage=item.get("funding_stage"),
+                    careers_url=item.get("careers_url"),
                 )
 
                 db.add(startup)
@@ -131,6 +135,10 @@ def seed_database():
                     additional_sources=founder_data.get(
                         "additional_sources", []
                     ),
+                    location=founder_data.get("location"),
+                    photo_url=founder_data.get("photo_url"),
+                    linkedin_url=founder_data.get("linkedin_url"),
+                    personal_website=founder_data.get("personal_website"),
                 )
 
                 db.add(founder)

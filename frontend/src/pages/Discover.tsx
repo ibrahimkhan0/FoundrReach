@@ -268,7 +268,11 @@ const {
               </div>
               {"match_score" in founder && (
                 <div className="ml-auto shrink-0">
-                  <MatchScore score={founder.match_score} />
+                  <MatchScore
+                    score={founder.match_score}
+                    alignment={founder.alignment_score}
+                    coverage={founder.data_coverage}
+                  />
                 </div>
               )}
 

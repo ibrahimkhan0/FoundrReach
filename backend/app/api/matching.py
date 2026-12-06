@@ -130,6 +130,7 @@ def get_matches(
     matches.sort(
         key=lambda item: (
             -item.match_score,
+            -item.data_coverage,
             item.name.lower(),
             item.id,
         )

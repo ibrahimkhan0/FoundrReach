@@ -1,10 +1,14 @@
 
 interface MatchScoreProps {
   score: number;
+  alignment?: number | null;
+  coverage?: number;
 }
 
 export default function MatchScore({
   score,
+  alignment,
+  coverage,
 }: MatchScoreProps) {
 
   const color =
@@ -24,20 +28,51 @@ export default function MatchScore({
       : "No confirmed match";
 
   return (
-    <div
-      className={`rounded-lg px-3 py-2 text-center ${color}`}
-      title="Evidence-based relevance score, not a hiring probability"
-    >
-      <p className="text-xl font-bold">
-        {score}
-        <span className="text-xs font-normal">
-          /100
-        </span>
-      </p>
+    <div className="space-y-2">
 
-      <p className="text-[10px] font-medium">
-        {label}
-      </p>
+      <div
+        className={`rounded-lg px-3 py-2 text-center ${color}`}
+        title="Confirmed relevance points, not hiring probability"
+      >
+        <p className="text-xl font-bold">
+          {score}
+          <span className="text-xs font-normal">
+            /100
+          </span>
+        </p>
+
+        <p className="text-[10px] font-medium">
+          {label}
+        </p>
+      </div>
+
+      {alignment != null && (
+        <p
+          className="text-center text-[10px] text-gray-500"
+          title="Alignment based only on available criteria"
+        >
+          {alignment}% known alignment
+        </p>
+      )}
+
+      {coverage !== undefined && (
+        <div
+          className="space-y-1"
+          title="Weighted coverage of evaluable matching criteria"
+        >
+          <p className="text-center text-[10px] text-gray-500">
+            {coverage}% data coverage
+          </p>
+
+          <div className="h-1.5 overflow-hidden rounded-full bg-gray-200">
+            <div
+              className="h-full rounded-full bg-indigo-400"
+              style={{ width: `${coverage}%` }}
+            />
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
