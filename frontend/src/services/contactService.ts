@@ -5,7 +5,10 @@ import type {
   ContactUpdateInput,
   ContactVerification,
 } from "../types/contact";
-
+import type {
+  ContactDiscoveryInput,
+  ContactDiscoveryResponse,
+} from "../types/contact";
 
 export async function getContact(
   founderId: number
@@ -55,6 +58,23 @@ export async function removeContact(
   const response =
     await api.delete<FounderContact>(
       `/contacts/${founderId}`
+    );
+
+  return response.data;
+}
+
+export async function discoverContacts(
+  founderId: number,
+  input: ContactDiscoveryInput
+): Promise<ContactDiscoveryResponse> {
+
+  const response =
+    await api.post<ContactDiscoveryResponse>(
+      `/contacts/${founderId}/discover`,
+      input,
+      {
+        timeout: 60000,
+      }
     );
 
   return response.data;

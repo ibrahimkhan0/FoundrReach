@@ -1,16 +1,16 @@
 {
   "total_companies": 41,
   "audited_companies": 41,
-  "domain_valid": 35,
+  "domain_valid": 34,
   "invalid": 2,
-  "unverified": 4,
+  "unverified": 5,
   "mailboxes_verified": 0,
   "records": [
     {
       "startup_name": "ALTT",
       "domain": "altbalaji.com",
       "source_url": "http://www.wikidata.org/entity/Q30325120",
-      "checked_at": "2026-12-06T12:47:40.152184+00:00",
+      "checked_at": "2026-12-06T13:14:32.537401+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -24,25 +24,16 @@
       "startup_name": "ARIvidya",
       "domain": "arividya.in",
       "source_url": "http://www.wikidata.org/entity/Q140796690",
-      "checked_at": "2026-12-06T12:47:40.871003+00:00",
-      "status": "domain_valid",
-      "mx_records": [
-        {
-          "priority": 5,
-          "host": "mx1.hostinger.com"
-        },
-        {
-          "priority": 10,
-          "host": "mx2.hostinger.com"
-        }
-      ],
-      "message": "Mail servers found. Individual mailbox existence is not verified."
+      "checked_at": "2026-12-06T13:14:37.898322+00:00",
+      "status": "unverified",
+      "mx_records": [],
+      "message": "DNS lookup failed or timed out. Verification remains inconclusive."
     },
     {
       "startup_name": "Allorasoft Private Limited",
       "domain": "allorasoft.com",
       "source_url": "http://www.wikidata.org/entity/Q112862354",
-      "checked_at": "2026-12-06T12:47:41.252826+00:00",
+      "checked_at": "2026-12-06T13:14:38.392104+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -60,7 +51,7 @@
       "startup_name": "Arré",
       "domain": "arre.co.in",
       "source_url": "http://www.wikidata.org/entity/Q24264203",
-      "checked_at": "2026-12-06T12:47:42.333119+00:00",
+      "checked_at": "2026-12-06T13:14:41.727433+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -69,19 +60,19 @@
         },
         {
           "priority": 5,
-          "host": "alt2.aspmx.l.google.com"
-        },
-        {
-          "priority": 5,
           "host": "alt1.aspmx.l.google.com"
         },
         {
-          "priority": 10,
-          "host": "alt3.aspmx.l.google.com"
+          "priority": 5,
+          "host": "alt2.aspmx.l.google.com"
         },
         {
           "priority": 10,
           "host": "alt4.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "host": "alt3.aspmx.l.google.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -90,7 +81,7 @@
       "startup_name": "Blankline",
       "domain": "blankline.org",
       "source_url": "http://www.wikidata.org/entity/Q126868640",
-      "checked_at": "2026-12-06T12:47:44.413787+00:00",
+      "checked_at": "2026-12-06T13:14:42.065176+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -107,11 +98,11 @@
         },
         {
           "priority": 10,
-          "host": "alt3.aspmx.l.google.com"
+          "host": "alt4.aspmx.l.google.com"
         },
         {
           "priority": 10,
-          "host": "alt4.aspmx.l.google.com"
+          "host": "alt3.aspmx.l.google.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -120,7 +111,7 @@
       "startup_name": "EasExplore",
       "domain": "easexplore.com",
       "source_url": "http://www.wikidata.org/entity/Q135968493",
-      "checked_at": "2026-12-06T12:47:44.867724+00:00",
+      "checked_at": "2026-12-06T13:14:42.454187+00:00",
       "status": "unverified",
       "mx_records": [],
       "message": "No explicit MX records found. Mail support could not be confirmed."
@@ -129,7 +120,7 @@
       "startup_name": "Eaz Nexora",
       "domain": "eaznexora.com",
       "source_url": "http://www.wikidata.org/entity/Q138658931",
-      "checked_at": "2026-12-06T12:47:45.283412+00:00",
+      "checked_at": "2026-12-06T13:14:42.738649+00:00",
       "status": "invalid",
       "mx_records": [],
       "message": "Domain does not exist."
@@ -138,7 +129,7 @@
       "startup_name": "Enmero",
       "domain": "enmero.in",
       "source_url": "http://www.wikidata.org/entity/Q138632480",
-      "checked_at": "2026-12-06T12:47:46.037854+00:00",
+      "checked_at": "2026-12-06T13:14:43.124520+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -160,7 +151,7 @@
       "startup_name": "FOS Automations",
       "domain": "fosautomations.com",
       "source_url": "http://www.wikidata.org/entity/Q138806598",
-      "checked_at": "2026-12-06T12:47:46.861541+00:00",
+      "checked_at": "2026-12-06T13:14:43.398519+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -174,7 +165,7 @@
       "startup_name": "Gytree",
       "domain": "gytree.com",
       "source_url": "http://www.wikidata.org/entity/Q139780669",
-      "checked_at": "2026-12-06T12:47:47.301797+00:00",
+      "checked_at": "2026-12-06T13:14:43.818035+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -191,11 +182,11 @@
         },
         {
           "priority": 10,
-          "host": "alt3.aspmx.l.google.com"
+          "host": "alt4.aspmx.l.google.com"
         },
         {
           "priority": 10,
-          "host": "alt4.aspmx.l.google.com"
+          "host": "alt3.aspmx.l.google.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -204,7 +195,7 @@
       "startup_name": "Hoote",
       "domain": "hoote.com",
       "source_url": "http://www.wikidata.org/entity/Q109445486",
-      "checked_at": "2026-12-06T12:47:48.103134+00:00",
+      "checked_at": "2026-12-06T13:14:48.370947+00:00",
       "status": "unverified",
       "mx_records": [],
       "message": "No explicit MX records found. Mail support could not be confirmed."
@@ -213,7 +204,7 @@
       "startup_name": "Kannada News Today",
       "domain": "kannadanews.today",
       "source_url": "http://www.wikidata.org/entity/Q133307010",
-      "checked_at": "2026-12-06T12:47:52.202682+00:00",
+      "checked_at": "2026-12-06T13:14:48.646395+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -231,7 +222,7 @@
       "startup_name": "Krutrim",
       "domain": "olakrutrim.com",
       "source_url": "http://www.wikidata.org/entity/Q141753839",
-      "checked_at": "2026-12-06T12:47:52.643788+00:00",
+      "checked_at": "2026-12-06T13:14:48.924508+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -265,7 +256,7 @@
       "startup_name": "MAV Digital Media",
       "domain": "mavdigitalmedia.com",
       "source_url": "http://www.wikidata.org/entity/Q141545756",
-      "checked_at": "2026-12-06T12:47:53.028086+00:00",
+      "checked_at": "2026-12-06T13:14:49.197231+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -287,7 +278,7 @@
       "startup_name": "Made with Love in India",
       "domain": "madewithlove.org.in",
       "source_url": "http://www.wikidata.org/entity/Q42957923",
-      "checked_at": "2026-12-06T12:47:53.723526+00:00",
+      "checked_at": "2026-12-06T13:14:49.889292+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -309,7 +300,7 @@
       "startup_name": "Mindstix Software Labs",
       "domain": "mindstix.com",
       "source_url": "http://www.wikidata.org/entity/Q137637998",
-      "checked_at": "2026-12-06T12:47:54.911722+00:00",
+      "checked_at": "2026-12-06T13:14:53.304845+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -339,7 +330,7 @@
       "startup_name": "MyTravaly",
       "domain": "mytravaly.com",
       "source_url": "http://www.wikidata.org/entity/Q136386772",
-      "checked_at": "2026-12-06T12:47:56.708452+00:00",
+      "checked_at": "2026-12-06T13:14:53.616053+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -401,7 +392,7 @@
       "startup_name": "Nilenso",
       "domain": "nilenso.com",
       "source_url": "http://www.wikidata.org/entity/Q133521465",
-      "checked_at": "2026-12-06T12:47:57.155156+00:00",
+      "checked_at": "2026-12-06T13:14:54.064617+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -418,11 +409,11 @@
         },
         {
           "priority": 10,
-          "host": "aspmx2.googlemail.com"
+          "host": "aspmx3.googlemail.com"
         },
         {
           "priority": 10,
-          "host": "aspmx3.googlemail.com"
+          "host": "aspmx2.googlemail.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -431,7 +422,7 @@
       "startup_name": "Niyazio",
       "domain": "niyazio.com",
       "source_url": "http://www.wikidata.org/entity/Q135526965",
-      "checked_at": "2026-12-06T12:48:00.604893+00:00",
+      "checked_at": "2026-12-06T13:14:54.517634+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -449,7 +440,7 @@
       "startup_name": "Nykaa",
       "domain": "nykaa.com",
       "source_url": "http://www.wikidata.org/entity/Q22907412",
-      "checked_at": "2026-12-06T12:48:00.914973+00:00",
+      "checked_at": "2026-12-06T13:14:54.791783+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -467,7 +458,7 @@
       "startup_name": "Ola Cabs",
       "domain": "olacabs.com",
       "source_url": "http://www.wikidata.org/entity/Q19059388",
-      "checked_at": "2026-12-06T12:48:01.330742+00:00",
+      "checked_at": "2026-12-06T13:14:55.064859+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -497,7 +488,7 @@
       "startup_name": "One Solution",
       "domain": "onesolutionez.in",
       "source_url": "http://www.wikidata.org/entity/Q134278659",
-      "checked_at": "2026-12-06T12:48:01.639955+00:00",
+      "checked_at": "2026-12-06T13:14:55.477038+00:00",
       "status": "invalid",
       "mx_records": [],
       "message": "Domain does not exist."
@@ -506,7 +497,7 @@
       "startup_name": "Opstral",
       "domain": "opstral.ai",
       "source_url": "http://www.wikidata.org/entity/Q139964699",
-      "checked_at": "2026-12-06T12:48:02.340955+00:00",
+      "checked_at": "2026-12-06T13:14:55.827148+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -528,7 +519,7 @@
       "startup_name": "Oswald Labs",
       "domain": "oswaldlabs.com",
       "source_url": "http://www.wikidata.org/entity/Q27593967",
-      "checked_at": "2026-12-06T12:48:02.814328+00:00",
+      "checked_at": "2026-12-06T13:14:56.102641+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -546,7 +537,7 @@
       "startup_name": "Paytm",
       "domain": "paytm.com",
       "source_url": "http://www.wikidata.org/entity/Q19757718",
-      "checked_at": "2026-12-06T12:48:06.501614+00:00",
+      "checked_at": "2026-12-06T13:14:56.413582+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -584,7 +575,7 @@
       "startup_name": "Physics Wallah",
       "domain": "pw.live",
       "source_url": "http://www.wikidata.org/entity/Q111487437",
-      "checked_at": "2026-12-06T12:48:09.912310+00:00",
+      "checked_at": "2026-12-06T13:14:59.695217+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -618,7 +609,7 @@
       "startup_name": "RepoReserve",
       "domain": "reporeserve.com",
       "source_url": "http://www.wikidata.org/entity/Q138667214",
-      "checked_at": "2026-12-06T12:48:10.328405+00:00",
+      "checked_at": "2026-12-06T13:15:01.552264+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -636,7 +627,7 @@
       "startup_name": "SPOT69.com",
       "domain": "spot69.com",
       "source_url": "http://www.wikidata.org/entity/Q73947140",
-      "checked_at": "2026-12-06T12:48:11.670784+00:00",
+      "checked_at": "2026-12-06T13:15:02.000853+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -650,7 +641,7 @@
       "startup_name": "Sangri Internet",
       "domain": "sangriinternet.in",
       "source_url": "http://www.wikidata.org/entity/Q126095944",
-      "checked_at": "2026-12-06T12:48:15.441016+00:00",
+      "checked_at": "2026-12-06T13:15:02.627329+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -668,7 +659,7 @@
       "startup_name": "Satmat Group",
       "domain": "satmatgroup.com",
       "source_url": "http://www.wikidata.org/entity/Q116783628",
-      "checked_at": "2026-12-06T12:48:16.119183+00:00",
+      "checked_at": "2026-12-06T13:15:03.024936+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -682,7 +673,7 @@
       "startup_name": "Scorpyns Technologies Private Limited",
       "domain": "scorpyns.com",
       "source_url": "http://www.wikidata.org/entity/Q138034829",
-      "checked_at": "2026-12-06T12:48:16.926938+00:00",
+      "checked_at": "2026-12-06T13:15:03.474107+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -696,7 +687,7 @@
       "startup_name": "ShopClues",
       "domain": "shopclues.com",
       "source_url": "http://www.wikidata.org/entity/Q17080523",
-      "checked_at": "2026-12-06T12:48:17.231709+00:00",
+      "checked_at": "2026-12-06T13:15:06.780671+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -710,7 +701,7 @@
       "startup_name": "Snapdeal",
       "domain": "snapdeal.com",
       "source_url": "http://www.wikidata.org/entity/Q7547283",
-      "checked_at": "2026-12-06T12:48:17.537528+00:00",
+      "checked_at": "2026-12-06T13:15:07.083621+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -727,11 +718,11 @@
         },
         {
           "priority": 10,
-          "host": "aspmx2.googlemail.com"
+          "host": "aspmx3.googlemail.com"
         },
         {
           "priority": 10,
-          "host": "aspmx3.googlemail.com"
+          "host": "aspmx2.googlemail.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -740,7 +731,7 @@
       "startup_name": "Sort String Solutions",
       "domain": "sortstring.com",
       "source_url": "http://www.wikidata.org/entity/Q139926281",
-      "checked_at": "2026-12-06T12:48:17.985256+00:00",
+      "checked_at": "2026-12-06T13:15:07.461165+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -770,7 +761,7 @@
       "startup_name": "Theranautilus",
       "domain": "theranautilus.com",
       "source_url": "http://www.wikidata.org/entity/Q108597659",
-      "checked_at": "2026-12-06T12:48:21.408856+00:00",
+      "checked_at": "2026-12-06T13:15:07.894868+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -779,11 +770,11 @@
         },
         {
           "priority": 5,
-          "host": "alt2.aspmx.l.google.com"
+          "host": "alt1.aspmx.l.google.com"
         },
         {
           "priority": 5,
-          "host": "alt1.aspmx.l.google.com"
+          "host": "alt2.aspmx.l.google.com"
         },
         {
           "priority": 10,
@@ -800,7 +791,7 @@
       "startup_name": "Unstop",
       "domain": "unstop.com",
       "source_url": "http://www.wikidata.org/entity/Q139538418",
-      "checked_at": "2026-12-06T12:48:21.689721+00:00",
+      "checked_at": "2026-12-06T13:15:08.201304+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -809,19 +800,19 @@
         },
         {
           "priority": 5,
-          "host": "alt2.aspmx.l.google.com"
-        },
-        {
-          "priority": 5,
           "host": "alt1.aspmx.l.google.com"
         },
         {
-          "priority": 10,
-          "host": "alt3.aspmx.l.google.com"
+          "priority": 5,
+          "host": "alt2.aspmx.l.google.com"
         },
         {
           "priority": 10,
           "host": "alt4.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "host": "alt3.aspmx.l.google.com"
         }
       ],
       "message": "Mail servers found. Individual mailbox existence is not verified."
@@ -830,7 +821,7 @@
       "startup_name": "Vertoz Limited",
       "domain": "vertoz.com",
       "source_url": "http://www.wikidata.org/entity/Q133888986",
-      "checked_at": "2026-12-06T12:48:22.063777+00:00",
+      "checked_at": "2026-12-06T13:15:11.476453+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -844,7 +835,7 @@
       "startup_name": "Villamart",
       "domain": "villamart.in",
       "source_url": "http://www.wikidata.org/entity/Q110268574",
-      "checked_at": "2026-12-06T12:48:22.403531+00:00",
+      "checked_at": "2026-12-06T13:15:11.890212+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -866,7 +857,7 @@
       "startup_name": "Xoxoday",
       "domain": "xoxoday.com",
       "source_url": "http://www.wikidata.org/entity/Q140965017",
-      "checked_at": "2026-12-06T12:48:22.698642+00:00",
+      "checked_at": "2026-12-06T13:15:12.193025+00:00",
       "status": "domain_valid",
       "mx_records": [
         {
@@ -880,7 +871,7 @@
       "startup_name": "assetplus",
       "domain": "partners.assetplus.in",
       "source_url": "http://www.wikidata.org/entity/Q135438297",
-      "checked_at": "2026-12-06T12:48:23.095622+00:00",
+      "checked_at": "2026-12-06T13:15:13.158574+00:00",
       "status": "unverified",
       "mx_records": [],
       "message": "No explicit MX records found. Mail support could not be confirmed."
@@ -889,7 +880,7 @@
       "startup_name": "universoft",
       "domain": "universoft.edgeone.app",
       "source_url": "http://www.wikidata.org/entity/Q139610562",
-      "checked_at": "2026-12-06T12:48:27.198611+00:00",
+      "checked_at": "2026-12-06T13:15:13.600931+00:00",
       "status": "unverified",
       "mx_records": [],
       "message": "No explicit MX records found. Mail support could not be confirmed."

@@ -23,6 +23,7 @@ import {
   removeContact,
 } from "../../services/contactService";
 
+import ContactDiscovery from "./ContactDiscovery";
 
 const STATUS_LABELS: Record<
   string,
@@ -67,6 +68,8 @@ export default function ContactManager({
   const [error, setError] =
     useState("");
 
+const [showDiscovery, setShowDiscovery] =
+  useState(false);
 
   const {
     data: contact,
@@ -528,6 +531,39 @@ export default function ContactManager({
 
       )}
 
+<button
+  type="button"
+  disabled={busy}
+  onClick={() =>
+    setShowDiscovery((previous) => !previous)
+  }
+  className="w-full rounded-lg border border-indigo-200 px-3 py-2 text-xs font-medium text-indigo-600 hover:bg-indigo-50 disabled:opacity-50"
+>
+  {showDiscovery
+    ? "Hide email discovery"
+    : "Discover emails"}
+</button>
+
+{showDiscovery && (
+  <ContactDiscovery
+    founderId={founderId}
+    onSelect={(selectedEmail, selectedSource) => {
+
+      setEmail(selectedEmail);
+
+      setSource(selectedSource);
+
+      setEditing(true);
+
+      setShowDiscovery(false);
+
+      setMessage("");
+
+      setError("");
+
+    }}
+  />
+)}
 
       <div className="flex items-start gap-2 rounded-lg bg-gray-50 p-3">
 

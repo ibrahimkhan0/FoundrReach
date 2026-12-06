@@ -24,6 +24,14 @@ from app.services.email_verification import (
     verify_email,
 )
 
+from app.schemas.contact import (
+    ContactDiscoveryRequest,
+    ContactDiscoveryResponse,
+)
+
+from app.services.email_discovery import (
+    discover_contacts,
+)
 
 router = APIRouter(
     prefix="/contacts",
@@ -208,3 +216,30 @@ def remove_contact(
     db.refresh(founder)
 
     return serialize_contact(founder)
+
+@router.post(
+    "/{founder_id}/discover",
+    response_model=ContactDiscoveryResponse,
+)
+def discover_founder_contacts(
+    founder_id: int,
+    request: ContactDiscoveryRequest,
+    db: Session = Depends(get_db),
+):
+
+    founder = get_founder_or_404(
+        db,
+        founder_id,
+    )
+
+    contacts = discover_contacts(
+        text=request.text,
+        source_url=str(request.source_url),
+        company_domain=founder.startup.domain,
+    )
+
+    return {
+        "founder_id": founder.id,
+        "total": len(contacts),
+        "items": contacts,
+    }

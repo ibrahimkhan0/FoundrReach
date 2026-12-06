@@ -33,3 +33,36 @@ export interface ContactVerification
 
   message: string;
 }
+
+export interface ContactDiscoveryInput {
+  source_url: string;
+  text: string;
+}
+
+
+export interface DiscoveredContact {
+  email: string;
+
+  source_url: string;
+
+  contact_type: string;
+
+  company_domain_matches: boolean;
+
+  email_status: string;
+
+  mailbox_verified: boolean;
+
+  ownership_verified: boolean;
+
+  message: string;
+}
+
+
+export interface ContactDiscoveryResponse {
+  founder_id: number;
+
+  total: number;
+
+  items: DiscoveredContact[];
+}

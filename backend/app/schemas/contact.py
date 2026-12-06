@@ -48,3 +48,40 @@ class ContactVerificationResponse(
     )
 
     message: str
+    
+class ContactDiscoveryRequest(BaseModel):
+
+    source_url: HttpUrl
+
+    text: str = Field(
+        min_length=3,
+        max_length=30000,
+    )
+
+
+class DiscoveredContact(BaseModel):
+
+    email: str
+
+    source_url: str
+
+    contact_type: str
+
+    company_domain_matches: bool
+
+    email_status: str
+
+    mailbox_verified: bool
+
+    ownership_verified: bool
+
+    message: str
+
+
+class ContactDiscoveryResponse(BaseModel):
+
+    founder_id: int
+
+    total: int
+
+    items: list[DiscoveredContact]
