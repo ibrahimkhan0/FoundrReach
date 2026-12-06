@@ -85,3 +85,23 @@ class ContactDiscoveryResponse(BaseModel):
     total: int
 
     items: list[DiscoveredContact]
+
+
+class SkippedPage(BaseModel):
+
+    url: str
+
+    reason: str
+
+
+class WebsiteDiscoveryResponse(
+    ContactDiscoveryResponse
+):
+
+    scanned_pages: list[str] = Field(
+        default_factory=list
+    )
+
+    skipped_pages: list[SkippedPage] = Field(
+        default_factory=list
+    )

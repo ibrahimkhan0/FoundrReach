@@ -6,6 +6,14 @@ from fastapi import (
     HTTPException,
 )
 
+from app.schemas.contact import (
+    WebsiteDiscoveryResponse,
+)
+
+from app.services.website_discovery import (
+    discover_from_website,
+    WebsiteDiscoveryError,
+)
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -242,4 +250,50 @@ def discover_founder_contacts(
         "founder_id": founder.id,
         "total": len(contacts),
         "items": contacts,
+    }
+
+
+@router.post(
+    "/{founder_id}/discover-website",
+    response_model=WebsiteDiscoveryResponse,
+)
+def discover_website_contacts(
+    founder_id: int,
+    db: Session = Depends(get_db),
+):
+
+    founder = get_founder_or_404(
+        db,
+        founder_id,
+    )
+
+    startup = founder.startup
+
+    if not startup.website:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Company website is unavailable.",
+        )
+
+    try:
+
+        result = discover_from_website(
+            website=startup.website,
+            company_domain=startup.domain,
+        )
+
+    except WebsiteDiscoveryError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+    return {
+        "founder_id": founder.id,
+
+        "total": len(result["items"]),
+
+        **result,
     }

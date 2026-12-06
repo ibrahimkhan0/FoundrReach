@@ -10,6 +10,11 @@ import type {
   ContactDiscoveryResponse,
 } from "../types/contact";
 
+
+import type {
+  WebsiteDiscoveryResponse,
+} from "../types/contact";
+
 export async function getContact(
   founderId: number
 ): Promise<FounderContact> {
@@ -74,6 +79,22 @@ export async function discoverContacts(
       input,
       {
         timeout: 60000,
+      }
+    );
+
+  return response.data;
+}
+
+export async function discoverWebsiteContacts(
+  founderId: number
+): Promise<WebsiteDiscoveryResponse> {
+
+  const response =
+    await api.post<WebsiteDiscoveryResponse>(
+      `/contacts/${founderId}/discover-website`,
+      undefined,
+      {
+        timeout: 120000,
       }
     );
 

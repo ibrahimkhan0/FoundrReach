@@ -66,3 +66,16 @@ export interface ContactDiscoveryResponse {
 
   items: DiscoveredContact[];
 }
+
+export interface SkippedPage {
+  url: string;
+  reason: string;
+}
+
+export interface WebsiteDiscoveryResponse
+  extends ContactDiscoveryResponse {
+
+  scanned_pages: string[];
+
+  skipped_pages: SkippedPage[];
+}

@@ -5,11 +5,15 @@ import {
   Loader2,
   Info,
   ExternalLink,
+  Globe,
 } from "lucide-react";
 
 import {
   discoverContacts,
+  discoverWebsiteContacts,
 } from "../../services/contactService";
+
+import { isAxiosError } from "axios";
 
 import type {
   DiscoveredContact,
@@ -54,6 +58,72 @@ export default function ContactDiscovery({
   const [error, setError] =
     useState("");
 
+const [mode, setMode] = useState<
+  "automatic" | "manual"
+>("automatic");
+
+const [scannedPages, setScannedPages] =
+  useState<string[]>([]);
+
+const [skippedPages, setSkippedPages] =
+  useState<
+    { url: string; reason: string }[]
+  >([]);
+
+
+async function handleWebsiteDiscovery() {
+
+  if (busy) return;
+
+  setBusy(true);
+
+  setError("");
+
+  setResults([]);
+
+  setSearched(false);
+
+  setScannedPages([]);
+
+  setSkippedPages([]);
+
+  try {
+
+    const response =
+      await discoverWebsiteContacts(
+        founderId
+      );
+
+    setResults(response.items);
+
+    setScannedPages(
+      response.scanned_pages
+    );
+
+    setSkippedPages(
+      response.skipped_pages
+    );
+
+    setSearched(true);
+
+  } catch (err) {
+
+    const detail = isAxiosError(err)
+      ? err.response?.data?.detail
+      : undefined;
+
+    setError(
+      typeof detail === "string"
+        ? detail
+        : "Automatic discovery failed. Please try manual discovery."
+    );
+
+  } finally {
+
+    setBusy(false);
+
+  }
+}
 
   async function handleDiscover() {
 
@@ -70,6 +140,10 @@ export default function ContactDiscovery({
     setResults([]);
 
     setSearched(false);
+
+    setScannedPages([]);
+
+    setSkippedPages([]);
 
     try {
 
@@ -117,14 +191,100 @@ export default function ContactDiscovery({
 
 
       <p className="text-xs leading-relaxed text-gray-500">
+  Discover published professional contacts from
+  approved company websites or manually supplied
+  public content.
+</p>
 
-        Paste content from an official public
-        contact page to extract published
-        professional email addresses.
+<div className="grid grid-cols-2 gap-2">
 
+  <button
+    type="button"
+    disabled={busy}
+    onClick={() => {
+      setMode("automatic");
+      setError("");
+      setResults([]);
+      setSearched(false);
+      setScannedPages([]);
+      setSkippedPages([]);
+    }}
+    className={`rounded-lg px-3 py-2 text-xs font-medium ${
+      mode === "automatic"
+        ? "bg-indigo-600 text-white"
+        : "bg-gray-100 text-gray-600"
+    }`}
+  >
+    Automatic
+  </button>
+
+  <button
+    type="button"
+    disabled={busy}
+    onClick={() => {
+      setMode("manual");
+      setError("");
+      setResults([]);
+      setSearched(false);
+      setScannedPages([]);
+      setSkippedPages([]);
+    }}
+    className={`rounded-lg px-3 py-2 text-xs font-medium ${
+      mode === "manual"
+        ? "bg-indigo-600 text-white"
+        : "bg-gray-100 text-gray-600"
+    }`}
+  >
+    Manual
+  </button>
+
+</div>
+
+{mode === "automatic" && (
+
+  <div className="space-y-3">
+
+    <div className="rounded-lg bg-indigo-50 p-3">
+
+      <p className="text-xs leading-relaxed text-indigo-700">
+        FoundrReach will check permitted public
+        pages of the company's approved website
+        for published professional contacts.
       </p>
 
+    </div>
 
+    <button
+      type="button"
+      disabled={busy}
+      onClick={handleWebsiteDiscovery}
+      className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2.5 text-xs font-medium text-white disabled:opacity-50"
+    >
+
+      {busy ? (
+
+        <Loader2
+          size={15}
+          className="animate-spin"
+        />
+
+      ) : (
+
+        <Globe size={15} />
+
+      )}
+
+      {busy
+        ? "Scanning website..."
+        : "Discover from website"}
+
+    </button>
+
+  </div>
+
+)}
+
+{mode === "manual" && (
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -202,7 +362,68 @@ export default function ContactDiscovery({
         </button>
 
       </form>
+)}
 
+{scannedPages.length > 0 && (
+
+  <div className="space-y-2 rounded-lg bg-gray-50 p-3">
+
+    <p className="text-xs font-semibold text-gray-700">
+      Pages scanned: {scannedPages.length}
+    </p>
+
+    {scannedPages.map((page) => (
+
+      <a
+        key={page}
+        href={page}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block break-all text-xs text-indigo-600"
+      >
+        {page}
+      </a>
+
+    ))}
+
+  </div>
+
+)}
+
+{skippedPages.length > 0 && (
+
+  <details className="rounded-lg bg-gray-50 p-3">
+
+    <summary className="cursor-pointer text-xs font-medium text-gray-600">
+      Skipped pages: {skippedPages.length}
+    </summary>
+
+    <div className="mt-3 space-y-2">
+
+      {skippedPages.map((page) => (
+
+        <div
+          key={page.url}
+          className="text-xs text-gray-500"
+        >
+
+          <p className="break-all">
+            {page.url}
+          </p>
+
+          <p>
+            {page.reason}
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </details>
+
+)}
 
       {error && (
 
@@ -220,8 +441,9 @@ export default function ContactDiscovery({
 
         <p className="rounded-lg bg-gray-50 p-3 text-xs text-gray-500">
 
-          No valid email addresses were found
-          in the supplied content.
+          {mode === "automatic"
+  ? "No published email addresses were found on the accessible pages. Try manual discovery."
+  : "No valid email addresses were found in the supplied content."}
 
         </p>
 
