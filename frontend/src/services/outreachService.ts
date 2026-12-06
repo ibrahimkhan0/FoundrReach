@@ -8,6 +8,10 @@ import type {
   EmailDraft,
 } from "../types/outreach";
 
+import type {
+  TestEmailConfig,
+  TestEmailResult,
+} from "../types/outreach";
 
 export async function generateEmail(
   input: GenerateEmailInput
@@ -59,6 +63,34 @@ export async function updateDraft(
     await api.put<EmailDraft>(
       `/outreach/drafts/${id}`,
       input
+    );
+
+  return response.data;
+}
+
+export async function getTestEmailConfig():
+  Promise<TestEmailConfig> {
+
+  const response =
+    await api.get<TestEmailConfig>(
+      "/outreach/test-email/config"
+    );
+
+  return response.data;
+}
+
+
+export async function sendTestEmail(
+  draftId: number
+): Promise<TestEmailResult> {
+
+  const response =
+    await api.post<TestEmailResult>(
+      `/outreach/drafts/${draftId}/send-test`,
+      undefined,
+      {
+        timeout: 120000,
+      }
     );
 
   return response.data;

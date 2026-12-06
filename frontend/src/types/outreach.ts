@@ -94,3 +94,26 @@ export interface EmailDraft {
 
   updated_at: string;
 }
+
+export interface TestEmailConfig {
+  enabled: boolean;
+
+  recipient: string | null;
+
+  message: string;
+}
+
+
+export interface TestEmailResult {
+  outreach_id: number;
+
+  recipient: string;
+
+  status: string;
+
+  message_id: string;
+
+  sent_at: string;
+
+  message: string;
+}

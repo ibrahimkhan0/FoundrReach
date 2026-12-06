@@ -88,3 +88,26 @@ class DraftResponse(BaseModel):
     model_config = {
         "from_attributes": True
     }
+
+class TestEmailConfigResponse(BaseModel):
+
+    enabled: bool
+
+    recipient: str | None = None
+
+    message: str
+
+
+class TestEmailResponse(BaseModel):
+
+    outreach_id: int
+
+    recipient: str
+
+    status: str
+
+    message_id: str
+
+    sent_at: datetime
+
+    message: str

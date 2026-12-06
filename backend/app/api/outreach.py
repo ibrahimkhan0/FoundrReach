@@ -38,6 +38,20 @@ from app.services.matching import (
     calculate_match,
 )
 
+from sqlalchemy import update
+
+from app.schemas.outreach import (
+    TestEmailConfigResponse,
+    TestEmailResponse,
+)
+
+from app.services.email_sender import (
+    send_test_email,
+    get_test_recipient,
+    EmailConfigurationError,
+    EmailSendingError,
+)
+
 
 router = APIRouter(
     prefix="/outreach",
@@ -301,3 +315,217 @@ def update_draft(
     db.refresh(draft)
 
     return draft
+
+
+@router.get(
+    "/test-email/config",
+    response_model=TestEmailConfigResponse,
+)
+def get_test_email_config(
+    db: Session = Depends(get_db),
+):
+
+    get_current_demo_user(db)
+
+    try:
+
+        recipient = get_test_recipient()
+
+    except EmailConfigurationError as error:
+
+        return {
+            "enabled": False,
+            "recipient": None,
+            "message": str(error),
+        }
+
+    return {
+        "enabled": True,
+        "recipient": recipient,
+        "message": (
+            "Test emails can only be sent "
+            "to the configured sender address."
+        ),
+    }
+
+
+@router.post(
+    "/drafts/{draft_id}/send-test",
+    response_model=TestEmailResponse,
+)
+def send_draft_test_email(
+    draft_id: int,
+    db: Session = Depends(get_db),
+):
+
+    user = get_current_demo_user(db)
+
+    draft = (
+        db.query(Outreach)
+        .filter(
+            Outreach.id == draft_id,
+            Outreach.user_id == user.id,
+        )
+        .first()
+    )
+
+    if not draft:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Draft not found.",
+        )
+
+    if draft.status != "drafted":
+
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Only unsent drafts can be "
+                "submitted as test emails."
+            ),
+        )
+
+    if not draft.is_test:
+
+        raise HTTPException(
+            status_code=403,
+            detail="Only test outreach is permitted.",
+        )
+
+    try:
+
+        recipient = get_test_recipient()
+
+    except EmailConfigurationError as error:
+
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
+
+    subject = draft.subject
+
+    body = draft.body
+
+    # Claim the draft before making an external
+    # SMTP request. Concurrent requests cannot
+    # claim the same drafted record twice.
+    #
+    # "failed" is used as a conservative interim
+    # state because our existing model does not
+    # have a "sending" status.
+
+    claimed = db.execute(
+        update(Outreach)
+        .where(
+            Outreach.id == draft_id,
+            Outreach.user_id == user.id,
+            Outreach.status == "drafted",
+            Outreach.is_test.is_(True),
+        )
+        .values(
+            status="failed",
+            recipient_email=recipient,
+        )
+    )
+
+    if claimed.rowcount != 1:
+
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="Draft has already been processed.",
+        )
+
+    db.add(
+        OutreachEvent(
+            outreach_id=draft_id,
+            event_type="test_send_started",
+            description="Test email submission started.",
+            details={
+                "recipient": recipient,
+            },
+        )
+    )
+
+    db.commit()
+
+    try:
+
+        result = send_test_email(
+            subject=subject,
+            body=body,
+        )
+
+    except (
+        EmailSendingError,
+        EmailConfigurationError,
+    ) as error:
+
+        db.add(
+            OutreachEvent(
+                outreach_id=draft_id,
+                event_type="test_send_failed",
+                description=str(error),
+                details={
+                    "recipient": recipient,
+                },
+            )
+        )
+
+        db.commit()
+
+        raise HTTPException(
+            status_code=502,
+            detail=str(error),
+        ) from error
+
+    draft = db.get(
+        Outreach,
+        draft_id,
+    )
+
+    draft.status = "test_sent"
+
+    draft.is_test = True
+
+    draft.recipient_email = (
+        result["recipient"]
+    )
+
+    draft.sent_at = result["sent_at"]
+
+    db.add(
+        OutreachEvent(
+            outreach_id=draft_id,
+            event_type="test_sent",
+            description=(
+                "Test email accepted by SMTP server."
+            ),
+            details={
+                "recipient": result["recipient"],
+                "message_id": result["message_id"],
+            },
+        )
+    )
+
+    db.commit()
+
+    return {
+        "outreach_id": draft_id,
+
+        "recipient": result["recipient"],
+
+        "status": "test_sent",
+
+        "message_id": result["message_id"],
+
+        "sent_at": result["sent_at"],
+
+        "message": (
+            "Test email accepted by the SMTP server. "
+            "Please check your inbox."
+        ),
+    }
