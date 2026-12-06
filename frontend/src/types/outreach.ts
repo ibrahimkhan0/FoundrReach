@@ -1,0 +1,96 @@
+
+export type EmailPurpose =
+  | "internship"
+  | "full_time"
+  | "networking";
+
+export type EmailTone =
+  | "professional"
+  | "friendly"
+  | "concise";
+
+
+export interface GenerateEmailInput {
+
+  founder_id: number;
+
+  purpose: EmailPurpose;
+
+  tone: EmailTone;
+
+  additional_context: string;
+
+  variant: number;
+}
+
+
+export interface PersonalisationItem {
+
+  type: string;
+
+  value: string | string[];
+}
+
+
+export interface PersonalisationContext {
+
+  generator: string;
+
+  purpose: EmailPurpose;
+
+  tone: EmailTone;
+
+  match_reasons: string[];
+
+  context_used: PersonalisationItem[];
+
+  founder_source: string;
+
+  company_source: string;
+}
+
+
+export interface GeneratedEmail {
+
+  founder_id: number;
+
+  subject: string;
+
+  body: string;
+
+  match_score: number;
+
+  personalisation_context: PersonalisationContext;
+}
+
+
+export interface SaveDraftInput {
+
+  founder_id: number;
+
+  subject: string;
+
+  body: string;
+
+  purpose: EmailPurpose;
+
+  tone: EmailTone;
+}
+
+
+export interface EmailDraft {
+
+  id: number;
+
+  founder_id: number;
+
+  subject: string;
+
+  body: string;
+
+  status: string;
+
+  created_at: string;
+
+  updated_at: string;
+}

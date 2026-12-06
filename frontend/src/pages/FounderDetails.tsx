@@ -509,14 +509,13 @@ export default function FounderDetails() {
 
         <div className="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-5">
 
-          <button
-            disabled
-            title="Email generation will be enabled in the next phase"
-            className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white opacity-60"
-          >
+          <Link
+            to={`/compose/${founder.id}`}
+            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+            >
             <Mail size={17} />
-            Generate Email
-          </button>
+                Generate Email
+            </Link>
 
           <button
             disabled
@@ -530,8 +529,8 @@ export default function FounderDetails() {
         </div>
 
         <p className="mt-3 text-xs text-gray-400">
-          Email generation and saving will be
-          available when outreach features are enabled.
+            Generate a personalised email and review it
+            before saving it as a draft.
         </p>
 
       </section>

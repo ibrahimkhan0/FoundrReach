@@ -3,6 +3,7 @@ import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import Startups from "./pages/Startups";
 import Discover from "./pages/Discover";
+import ComposeEmail from "./pages/ComposeEmail";
 import {
   BrowserRouter,
   Routes,
@@ -24,6 +25,8 @@ export default function App() {
           <Route path="discover" element={<Discover />} />
 
           <Route path="discover/:id" element={<FounderDetails />} />
+
+          <Route path="compose/:id" element={<ComposeEmail />} />
 
           <Route path="startups" element={<Startups />} />
 

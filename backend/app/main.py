@@ -12,7 +12,13 @@ from app.core.database import init_db, get_db
 
 from app.api import startups, founders, profile, matching
 
-
+from app.api import (
+    startups,
+    founders,
+    profile,
+    matching,
+    outreach,
+)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
@@ -60,6 +66,11 @@ app.include_router(
 
 app.include_router(
     matching.router,
+    prefix="/api",
+)
+
+app.include_router(
+    outreach.router,
     prefix="/api",
 )
 
