@@ -17,6 +17,15 @@ FoundrReach turns a candidate's resume and career preferences into ranked founde
 - SMTP test sending to the configured sender's own inbox, with submission history and duplicate-draft protection.
 - Messages, outreach pipeline, notes, in-app follow-up reminders, dynamic dashboard and settings.
 
+## Product Demo
+This video demonstrates the end-to-end workflow of **FoundrReach**, from resume parsing and intelligent founder matching to personalised email generation, professional contact verification, secure test email delivery, and outreach pipeline management.
+
+The walkthrough showcases the application's core features, user interface, and real-time interaction between the frontend, backend, and database.
+
+**Note:** All emails demonstrated are sent exclusively to a configured personal test email address. No actual founders are contacted.
+
+https://github.com/user-attachments/assets/43f1628e-c7c3-44c1-af14-c83f29c89250
+
 ## Technology stack
 
 | Layer | Technology |
