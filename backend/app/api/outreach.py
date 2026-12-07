@@ -529,3 +529,70 @@ def send_draft_test_email(
             "Please check your inbox."
         ),
     }
+
+def serialize_message(row: Outreach) -> dict:
+    context = row.personalisation_context or {}
+    purpose = context.get("purpose", "internship")
+    tone = context.get("tone", "professional")
+    return {
+        "id": row.id,
+        "founder_id": row.founder_id,
+        "founder_name": row.founder.name,
+        "startup_name": row.founder.startup.name,
+        "subject": row.subject,
+        "body": row.body,
+        "status": row.status,
+        "is_test": row.is_test,
+        "recipient_email": row.recipient_email,
+        "purpose": purpose if purpose in ("internship", "full_time", "networking") else "internship",
+        "tone": tone if tone in ("professional", "friendly", "concise") else "professional",
+        "created_at": row.created_at,
+        "updated_at": row.updated_at,
+        "sent_at": row.sent_at,
+        "events": [
+            {"id": event.id, "event_type": event.event_type,
+             "description": event.description, "created_at": event.created_at}
+            for event in sorted(row.events, key=lambda item: (item.created_at, item.id))
+        ],
+    }
+
+
+def message_query(db, user_id):
+    return db.query(Outreach).options(
+        joinedload(Outreach.founder).joinedload(Founder.startup),
+        joinedload(Outreach.events),
+    ).filter(Outreach.user_id == user_id)
+
+
+@router.get("/messages")
+def list_messages(db: Session = Depends(get_db)):
+    user = get_current_demo_user(db)
+    rows = message_query(db, user.id).order_by(Outreach.updated_at.desc(), Outreach.id.desc()).all()
+    return [serialize_message(row) for row in rows]
+
+
+@router.get("/messages/{message_id}")
+def get_message(message_id: int, db: Session = Depends(get_db)):
+    user = get_current_demo_user(db)
+    row = message_query(db, user.id).filter(Outreach.id == message_id).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Message not found.")
+    return serialize_message(row)
+
+@router.post("/messages/{message_id}/archive")
+def archive_message(message_id: int, db: Session = Depends(get_db)):
+    user = get_current_demo_user(db)
+    row = db.query(Outreach).filter(Outreach.id == message_id, Outreach.user_id == user.id).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Message not found.")
+    claimed = db.execute(update(Outreach).where(
+        Outreach.id == message_id, Outreach.user_id == user.id,
+        Outreach.status == "drafted",
+    ).values(status="archived"))
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Only unsent drafts can be archived.")
+    db.add(OutreachEvent(outreach_id=message_id, event_type="draft_archived",
+                         description="Draft archived.", details={}))
+    db.commit()
+    return {"id": message_id, "status": "archived"}

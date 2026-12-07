@@ -14,6 +14,7 @@ import FounderDetails from "./pages/FounderDetails";
 import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import PagePlaceholder from "./components/ui/PagePlaceholder";
+import Messages from "./pages/Messages";
 
 export default function App() {
   return (
@@ -40,15 +41,7 @@ export default function App() {
             }
           />
 
-          <Route
-            path="messages"
-            element={
-              <PagePlaceholder
-                title="Messages"
-                description="Review drafts and manage email outreach."
-              />
-            }
-          />
+          <Route path="messages" element={<Messages />} />
 
           <Route path="profile" element={<Profile />} />
 

@@ -13,6 +13,8 @@ import type {
   TestEmailResult,
 } from "../types/outreach";
 
+import type { OutreachMessage } from "../types/outreach";
+
 export async function generateEmail(
   input: GenerateEmailInput
 ): Promise<GeneratedEmail> {
@@ -92,6 +94,39 @@ export async function sendTestEmail(
         timeout: 120000,
       }
     );
+
+  return response.data;
+}
+
+export async function getMessages(): Promise<OutreachMessage[]> {
+  const response = await api.get<OutreachMessage[]>(
+    "/outreach/messages"
+  );
+
+  return response.data;
+}
+
+
+export async function getMessage(
+  messageId: number
+): Promise<OutreachMessage> {
+  const response = await api.get<OutreachMessage>(
+    `/outreach/messages/${messageId}`
+  );
+
+  return response.data;
+}
+
+
+export async function archiveMessage(
+  messageId: number
+): Promise<{ id: number; status: string }> {
+  const response = await api.post<{
+    id: number;
+    status: string;
+  }>(
+    `/outreach/messages/${messageId}/archive`
+  );
 
   return response.data;
 }

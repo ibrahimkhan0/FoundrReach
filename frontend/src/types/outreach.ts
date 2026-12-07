@@ -117,3 +117,28 @@ export interface TestEmailResult {
 
   message: string;
 }
+
+export interface OutreachMessageEvent {
+  id: number;
+  event_type: string;
+  description: string | null;
+  created_at: string;
+}
+
+export interface OutreachMessage {
+  id: number;
+  founder_id: number;
+  founder_name: string;
+  startup_name: string;
+  subject: string;
+  body: string;
+  status: string;
+  is_test: boolean;
+  recipient_email: string | null;
+  purpose: EmailPurpose;
+  tone: EmailTone;
+  created_at: string;
+  updated_at: string;
+  sent_at: string | null;
+  events: OutreachMessageEvent[];
+}

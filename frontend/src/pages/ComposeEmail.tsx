@@ -17,6 +17,7 @@ import {
 import {
   Link,
   useParams,
+  useSearchParams,
 } from "react-router-dom";
 import {
   useQuery,
@@ -34,12 +35,14 @@ import {
   updateDraft,
   getTestEmailConfig,
   sendTestEmail,
+  getMessage,
 } from "../services/outreachService";
 import type {
   EmailPurpose,
   EmailTone,
   GeneratedEmail,
   SaveDraftInput,
+  OutreachMessage,
 } from "../types/outreach";
 import { isAxiosError } from "axios";
 const inputClass =
@@ -57,9 +60,33 @@ const contextLabels: Record<
 };
 export default function ComposeEmail() {
   const { id } = useParams<{ id: string }>();
-  return <EmailComposer key={id} />;
+  const [params] = useSearchParams();
+  const rawDraft = params.get("draft");
+  const draft = Number(rawDraft);
+  if (rawDraft === null) return <EmailComposer key={id} />;
+  if (!Number.isInteger(draft) || draft <= 0) {
+    return <Link to="/messages">Invalid draft. Back to Messages</Link>;
+  }
+  return <ExistingDraft key={`${id}-${draft}`} founderId={Number(id)} draftId={draft} />;
 }
-function EmailComposer() {
+
+function ExistingDraft({ founderId, draftId }: { founderId: number; draftId: number }) {
+  const { data, isFetching, isError } = useQuery({
+    queryKey: ["outreach", "message", draftId],
+    queryFn: () => getMessage(draftId),
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+    retry: false,
+  });
+  if (isFetching && !data) return <p className="p-5 text-sm">Loading draft...</p>;
+  if (isError || !data || data.status !== "drafted" || data.founder_id !== founderId) {
+    return <div className="rounded-xl border bg-white p-5">Draft unavailable or no longer editable. <Link className="text-indigo-600" to="/messages">Back to Messages</Link></div>;
+  }
+  return <EmailComposer initialDraft={data} />;
+}
+
+function EmailComposer({ initialDraft }: { initialDraft?: OutreachMessage }) {
   const { id } = useParams<{ id: string }>();
   const founderId = Number(id);
   const validId =
@@ -67,19 +94,19 @@ function EmailComposer() {
     founderId > 0;
   const queryClient = useQueryClient();
   const [purpose, setPurpose] =
-    useState<EmailPurpose>("internship");
+    useState<EmailPurpose>(initialDraft?.purpose ?? "internship");
   const [tone, setTone] =
-    useState<EmailTone>("professional");
+    useState<EmailTone>(initialDraft?.tone ?? "professional");
   const [additionalContext, setAdditionalContext] =
     useState("");
   const [subject, setSubject] =
-    useState("");
+    useState(initialDraft?.subject ?? "");
   const [body, setBody] =
-    useState("");
+    useState(initialDraft?.body ?? "");
   const [generated, setGenerated] =
     useState<GeneratedEmail | null>(null);
   const [draftId, setDraftId] =
-    useState<number | null>(null);
+    useState<number | null>(initialDraft?.id ?? null);
   const [variant, setVariant] =
     useState(0);
   const [generating, setGenerating] =
@@ -97,9 +124,9 @@ const [testSent, setTestSent] =
 const [sendBlocked, setSendBlocked] =
   useState(false);
 const [savedSubject, setSavedSubject] =
-  useState("");
+  useState(initialDraft?.subject.trim() ?? "");
 const [savedBody, setSavedBody] =
-  useState("");
+  useState(initialDraft?.body.trim() ?? "");
   const {
     data: founder,
     isLoading,
@@ -211,6 +238,7 @@ const hasUnsavedChanges =
       await queryClient.invalidateQueries({
         queryKey: ["drafts"],
       });
+      await queryClient.invalidateQueries({ queryKey: ["outreach", "messages"] });
     } catch {
       setError(
         "Unable to save the draft. Please try again."
@@ -262,7 +290,7 @@ const hasUnsavedChanges =
       queryKey: ["drafts"],
     });
     await queryClient.invalidateQueries({
-      queryKey: ["outreach"],
+      queryKey: ["outreach", "messages"],
     });
   }
 }
