@@ -142,3 +142,13 @@ export interface OutreachMessage {
   sent_at: string | null;
   events: OutreachMessageEvent[];
 }
+
+export interface PipelineItem extends OutreachMessage {
+  notes: string;
+  follow_up_at: string | null;
+}
+
+export interface PipelineUpdateInput {
+  notes: string;
+  follow_up_at: string | null;
+}

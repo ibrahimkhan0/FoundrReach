@@ -596,3 +596,63 @@ def archive_message(message_id: int, db: Session = Depends(get_db)):
                          description="Draft archived.", details={}))
     db.commit()
     return {"id": message_id, "status": "archived"}
+
+from datetime import datetime, timezone
+from pydantic import BaseModel, Field
+
+
+class PipelineUpdate(BaseModel):
+    notes: str = Field(default="", max_length=2000)
+    follow_up_at: datetime | None = None
+
+
+def serialize_pipeline_item(row: Outreach) -> dict:
+    result = serialize_message(row)
+    follow_up = row.follow_up_at
+    if follow_up is not None and follow_up.tzinfo is None:
+        follow_up = follow_up.replace(tzinfo=timezone.utc)
+    result.update(notes=row.notes or "", follow_up_at=follow_up)
+    return result
+
+
+@router.get("/pipeline")
+def list_pipeline(db: Session = Depends(get_db)):
+    user = get_current_demo_user(db)
+    rows = message_query(db, user.id).order_by(
+        Outreach.updated_at.desc(), Outreach.id.desc()
+    ).all()
+    return [serialize_pipeline_item(row) for row in rows]
+
+
+@router.put("/pipeline/{message_id}")
+def update_pipeline_item(message_id: int, request: PipelineUpdate,
+                         db: Session = Depends(get_db)):
+    user = get_current_demo_user(db)
+    row = message_query(db, user.id).filter(Outreach.id == message_id).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Outreach record not found.")
+    if row.status == "archived":
+        raise HTTPException(status_code=409, detail="Archived outreach is read-only.")
+    follow_up = request.follow_up_at
+    if follow_up is not None:
+        if follow_up.tzinfo is None or follow_up.utcoffset() is None:
+            raise HTTPException(status_code=422, detail="Follow-up time must include a timezone.")
+        follow_up = follow_up.astimezone(timezone.utc).replace(tzinfo=None)
+    # SQLite stores the application's timestamps as naive UTC.
+    notes = request.notes.strip()
+    result = db.execute(update(Outreach).where(
+        Outreach.id == message_id,
+        Outreach.user_id == user.id,
+        Outreach.status != "archived",
+    ).values(notes=notes, follow_up_at=follow_up))
+    if result.rowcount != 1:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Outreach record is no longer editable.")
+    db.add(OutreachEvent(outreach_id=message_id,
+                         event_type="pipeline_updated",
+                         description="Outreach notes and follow-up updated.",
+                         details={"follow_up_at": follow_up.isoformat() + "Z" if follow_up else None}))
+    db.commit()
+    db.expire_all()
+    row = message_query(db, user.id).filter(Outreach.id == message_id).first()
+    return serialize_pipeline_item(row)

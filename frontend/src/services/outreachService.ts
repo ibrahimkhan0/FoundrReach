@@ -15,6 +15,11 @@ import type {
 
 import type { OutreachMessage } from "../types/outreach";
 
+import type {
+  PipelineItem,
+  PipelineUpdateInput,
+} from "../types/outreach";
+
 export async function generateEmail(
   input: GenerateEmailInput
 ): Promise<GeneratedEmail> {
@@ -126,6 +131,28 @@ export async function archiveMessage(
     status: string;
   }>(
     `/outreach/messages/${messageId}/archive`
+  );
+
+  return response.data;
+}
+
+export async function getPipeline(): Promise<PipelineItem[]> {
+  const response = await api.get<PipelineItem[]>(
+    "/outreach/pipeline"
+  );
+
+  return response.data;
+}
+
+
+export async function updatePipeline(
+  messageId: number,
+  input: PipelineUpdateInput
+): Promise<PipelineItem> {
+
+  const response = await api.put<PipelineItem>(
+    `/outreach/pipeline/${messageId}`,
+    input
   );
 
   return response.data;

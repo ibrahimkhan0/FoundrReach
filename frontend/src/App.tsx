@@ -15,6 +15,7 @@ import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import PagePlaceholder from "./components/ui/PagePlaceholder";
 import Messages from "./pages/Messages";
+import Pipeline from "./pages/Pipeline";
 
 export default function App() {
   return (
@@ -31,15 +32,7 @@ export default function App() {
 
           <Route path="startups" element={<Startups />} />
 
-          <Route
-            path="pipeline"
-            element={
-              <PagePlaceholder
-                title="Outreach Pipeline"
-                description="Manage and track your outreach journey."
-              />
-            }
-          />
+          <Route path="pipeline" element={<Pipeline />} />
 
           <Route path="messages" element={<Messages />} />
 
