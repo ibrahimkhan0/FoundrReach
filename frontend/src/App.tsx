@@ -13,9 +13,9 @@ import {
 import FounderDetails from "./pages/FounderDetails";
 import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
-import PagePlaceholder from "./components/ui/PagePlaceholder";
 import Messages from "./pages/Messages";
 import Pipeline from "./pages/Pipeline";
+import Settings from "./pages/Settings";
 
 export default function App() {
   return (
@@ -40,15 +40,7 @@ export default function App() {
 
           <Route path="onboarding" element={<Onboarding />} />
 
-          <Route
-            path="settings"
-            element={
-              <PagePlaceholder
-                title="Settings"
-                description="Manage your account and outreach preferences."
-              />
-            }
-          />
+          <Route path="settings" element={<Settings />} />
         </Route>
 
         <Route
