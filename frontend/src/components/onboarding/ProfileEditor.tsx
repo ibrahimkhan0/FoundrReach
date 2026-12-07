@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { isAxiosError } from "axios";
 
@@ -215,16 +214,22 @@ function errorMessage(
 interface ProfileEditorProps {
   initialProfile?: ProfileInput;
   editing?: boolean;
+  startWithResume?: boolean;
+  onCancel?: () => void;
+  onSaved?: () => void;
 }
 
 export default function ProfileEditor({
   initialProfile,
   editing = false,
+  startWithResume = false,
+  onCancel,
+  onSaved,
 }: ProfileEditorProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const [step, setStep] = useState(editing ? 1 : 0);
+  const [step, setStep] = useState(editing && !startWithResume ? 1 : 0);
 
   const [profile, setProfile] = useState<ProfileInput>(
     initialProfile ?? emptyProfile
@@ -246,6 +251,7 @@ export default function ProfileEditor({
   }
 
   async function handleUpload(file: File) {
+    if (parsing || saving) return;
     setError("");
 
     if (!file.name.toLowerCase().endsWith(".pdf")) {
@@ -266,7 +272,10 @@ export default function ProfileEditor({
 
       setProfile((previous) => ({
         ...previous,
-        ...extracted,
+        skills: extracted.skills.length ? extracted.skills : previous.skills,
+        education: extracted.education.length ? extracted.education : previous.education,
+        experience: extracted.experience.length ? extracted.experience : previous.experience,
+        projects: extracted.projects.length ? extracted.projects : previous.projects,
       }));
 
       setFileName(file.name);
@@ -296,6 +305,7 @@ export default function ProfileEditor({
   }
 
   async function handleSave() {
+    if (saving || parsing) return;
     if (!profile.name.trim()) {
       setError("Please enter your name.");
       setStep(1);
@@ -332,7 +342,8 @@ export default function ProfileEditor({
         queryKey: ["matches"],
       });
 
-navigate("/discover");
+      if (onSaved) onSaved();
+      else navigate(editing ? "/profile" : "/discover");
 
     } catch (error) {
       setError(
@@ -349,6 +360,13 @@ navigate("/discover");
   return (
     <div className="mx-auto max-w-4xl space-y-6">
 
+      {editing && onCancel && (
+        <button type="button" disabled={saving || parsing}
+          onClick={() => { if (window.confirm("Discard unsaved changes?")) onCancel(); }}
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary disabled:opacity-50">
+          <ArrowLeft size={16} /> Cancel and return to profile
+        </button>
+      )}
       {/* Heading */}
       <section>
         <h1 className="text-3xl font-bold tracking-tight">
@@ -406,12 +424,12 @@ navigate("/discover");
 
             <div>
               <h2 className="text-xl font-semibold">
-                Upload your resume
+                {editing ? "Replace your resume" : "Upload your resume"}
               </h2>
 
               <p className="mt-2 text-sm text-muted">
-                Automatically extract your skills,
-                education, experience and projects.
+                Automatically extract your skills, education, experience and projects.
+                {editing && " Non-empty extracted sections replace the corresponding saved sections; empty sections are preserved. Review before saving."}
               </p>
             </div>
 
@@ -498,7 +516,7 @@ navigate("/discover");
               onClick={nextStep}
               className="text-sm font-medium text-primary disabled:opacity-50"
             >
-              Enter my details manually
+              {editing ? "Keep existing details" : "Enter my details manually"}
               <ArrowRight
                 size={16}
                 className="ml-2 inline"
@@ -781,7 +799,7 @@ navigate("/discover");
 
                 {saving
                   ? "Saving profile..."
-                  : "Save and discover founders"}
+                  : editing ? "Save changes" : "Save and discover founders"}
 
                 {!saving && <ArrowRight size={17} />}
               </button>
